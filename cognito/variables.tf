@@ -21,10 +21,6 @@ variable "domain_name" {
   type = string
 }
 
-variable "driver_domain_name" {
-  type = string
-}
-
 variable "amplify_app_id" {
   type        = string
 }

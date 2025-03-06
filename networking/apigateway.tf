@@ -7,7 +7,7 @@ resource "aws_apigatewayv2_api" "swift-lift-club-api-gateway" {
     allow_credentials = true
     allow_headers     = ["Authorization", "Content-Type", "X-Amz-Date", "X-Api-Key", "X-Amz-Security-Token"]
     allow_methods     = ["GET", "POST", "PUT", "OPTIONS"]
-    allow_origins     = ["http://localhost:3000", "https://${var.domain_name}"]
+    allow_origins     = ["http://localhost:3000", "https://${var.domain_name}, https://${var.driver_domain_name}"]
     expose_headers    = ["Authorization"]
     max_age           = 300
   }
@@ -37,6 +37,15 @@ resource "aws_apigatewayv2_integration" "swift-lift-club-user-profile-apigateway
   connection_type      = "INTERNET"
   description          = "user profile lambda function integration"
   integration_uri      = var.get-user-profile-function-arn
+  passthrough_behavior = "WHEN_NO_MATCH"
+}
+
+resource "aws_apigatewayv2_integration" "swift-lift-club-resend-email-apigateway-lambda-integration" {
+  api_id               = aws_apigatewayv2_api.swift-lift-club-api-gateway.id
+  integration_type     = "AWS_PROXY"
+  connection_type      = "INTERNET"
+  description          = "resend emails lambda function integration"
+  integration_uri      = var.resend-email-function-arn
   passthrough_behavior = "WHEN_NO_MATCH"
 }
 
@@ -78,6 +87,7 @@ resource "aws_apigatewayv2_deployment" "swift-lift-club-apigateway-prd-deploymen
       jsonencode(aws_apigatewayv2_route.update-trip-record),
       jsonencode(aws_apigatewayv2_route.get-weekly-trips),
       jsonencode(aws_apigatewayv2_route.user-profile),
+      jsonencode(aws_apigatewayv2_route.resend-email),
     ])))
   }
 

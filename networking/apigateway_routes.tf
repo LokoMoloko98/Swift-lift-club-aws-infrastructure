@@ -37,3 +37,11 @@ resource "aws_apigatewayv2_route" "get-weekly-trips" {
   authorization_type = "JWT"
   authorizer_id      = aws_apigatewayv2_authorizer.swift_lift_club_authorizer.id
 }
+
+resource "aws_apigatewayv2_route" "resend-email" {
+  api_id             = aws_apigatewayv2_api.swift-lift-club-api-gateway.id
+  route_key          = "POST /email"
+  target             = "integrations/${aws_apigatewayv2_integration.swift-lift-club-resend-email-apigateway-lambda-integration.id}"
+  authorization_type = "JWT"
+  authorizer_id      = aws_apigatewayv2_authorizer.swift_lift_club_authorizer.id
+}

@@ -21,8 +21,17 @@ variable "get-user-profile-function-arn" {
   type = string
 }
 
+variable "resend-email-function-arn" {
+  type = string
+}
+
 variable "domain_name" {
   type = string
+}
+
+variable "driver_domain_name" {
+  type        = string
+
 }
 
 variable "cognito_user_pool_client_id" {

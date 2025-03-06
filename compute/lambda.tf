@@ -54,3 +54,33 @@ resource "aws_lambda_function" "get_user_profile" {
     }
   }
 }
+
+resource "aws_lambda_function" "swift_lift_resend_email_lambda_function" {
+  s3_bucket = "mea-munera-lambda"
+  s3_key    = "swift-lift-resend-email/swift-lift-resend-email-1.0.1.zip"
+  function_name = "swift-lift-resend-email"
+  role          = var.lambda-role-arn
+  handler       = "swift-lift-resend-email.lambda_handler"
+  timeout       = 90
+  runtime       = "python3.12"
+
+  layers = [
+    "arn:aws:lambda:${var.region}:770693421928:layer:Klayers-p312-requests:1",
+    "arn:aws:lambda:${var.region}:770693421928:layer:Klayers-p312-jinja2:1"
+  ]
+
+  environment {
+    variables = {
+      Name           = "${var.project_name}-resend-email"
+      Environment    = "production"
+      Costs          = "${var.project_name}"
+      RESEND_API_KEY = data.aws_ssm_parameter.resend_api_key.value
+    }
+  }
+}
+
+
+data "aws_ssm_parameter" "resend_api_key" {
+  name = "RESEND_API_KEY"
+  with_decryption = true
+}
