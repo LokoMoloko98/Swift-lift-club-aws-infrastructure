@@ -27,7 +27,7 @@ resource "aws_amplify_app" "swift_lift_app" {
       phases:
         preBuild:
           commands:
-            - npm ci --cache .npm --prefer-offline
+            - npm ci --legacy-peer-deps --cache .npm --prefer-offline
             - npm install
         build:
           commands:

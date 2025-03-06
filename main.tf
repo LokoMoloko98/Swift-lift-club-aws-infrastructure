@@ -12,6 +12,7 @@ module "cognito" {
   apigateway_arn           = module.networking.apigateway_arn
   domain_name              = var.domain_name
   amplify_app_id           = module.amplify.amplify_app_id
+  driver_domain_name       = var.driver_domain_name
 }
 
 module "iam" {
@@ -53,4 +54,16 @@ module "amplify" {
   repository_url           = var.repository_url
   amplify-service-role-arn = module.iam.amplify-service-role-arn
   cognito_user_pool_client_id = module.cognito.cognito_user_pool_client_id
+}
+
+module "driver-app-amplify" {
+  source = "./amplify"
+  project_name             = var.project_name
+  region                   = var.region
+  lambda-role-arn          = module.iam.lambda-dynamodb-role-arn
+  apigateway_arn           = module.networking.apigateway_arn
+  domain_name              = var.driver_domain_name
+  repository_url           = "https://github.com/LokoMoloko98/swift-lift-club-driver-portal.git"
+  amplify-service-role-arn = module.iam.amplify-service-role-arn
+  cognito_user_pool_client_id = module.cognito.swift_lift_club_driver_pool_client_id
 }

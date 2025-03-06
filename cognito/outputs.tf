@@ -17,3 +17,7 @@ output "cognito_user_pool_id" {
 output "cognito_user_pool_client_id" {
   value = aws_cognito_user_pool_client.swift_lift_club_user_pool_client.id
 }
+
+output "swift_lift_club_driver_pool_client_id" {
+  value = aws_cognito_user_pool_client.swift_lift_club_driver_pool_client.id
+}
