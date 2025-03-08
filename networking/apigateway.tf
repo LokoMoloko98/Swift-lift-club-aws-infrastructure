@@ -85,7 +85,7 @@ resource "aws_apigatewayv2_deployment" "swift-lift-club-apigateway-prd-deploymen
       jsonencode(aws_apigatewayv2_integration.swift-lift-club-user-profile-apigateway-lambda-integration),
       jsonencode(aws_apigatewayv2_integration.swift-lift-club-resend-email-apigateway-lambda-integration),
       jsonencode(aws_apigatewayv2_route.passenger-get-weekly-trips),
-      jsonencode(aws_apigatewayv2_route.driver-get-weekly-trips), 
+      jsonencode(aws_apigatewayv2_route.driver-get-weekly-trips),
       jsonencode(aws_apigatewayv2_route.fare-calculation),
       jsonencode(aws_apigatewayv2_route.create-trip-record),
       jsonencode(aws_apigatewayv2_route.user-profile),

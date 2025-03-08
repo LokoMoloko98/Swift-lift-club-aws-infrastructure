@@ -30,7 +30,7 @@ variable "passenger_portal_domain_name" {
 }
 
 variable "driver_domain_name" {
-  type        = string
+  type = string
 
 }
 

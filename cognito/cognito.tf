@@ -1,6 +1,6 @@
 resource "aws_cognito_user_pool" "swift_lift_club_user_pool" {
-  name = "${var.user_pool_name}"
-  
+  name = var.user_pool_name
+
   schema {
     name                     = "email"
     attribute_data_type      = "String"
@@ -18,7 +18,7 @@ resource "aws_cognito_user_pool" "swift_lift_club_user_pool" {
   }
 
   schema {
-    name                     = "nickname" 
+    name                     = "nickname"
     attribute_data_type      = "String"
     mutable                  = true
     required                 = true
@@ -72,11 +72,11 @@ resource "aws_cognito_user_pool_client" "swift_lift_club_user_pool_client" {
   explicit_auth_flows = [
     "ALLOW_USER_SRP_AUTH",      # SRP Authentication
     "ALLOW_USER_PASSWORD_AUTH", # Username/Password flow
-    "ALLOW_REFRESH_TOKEN_AUTH",  # Refresh token flow
+    "ALLOW_REFRESH_TOKEN_AUTH", # Refresh token flow
     "ALLOW_CUSTOM_AUTH"         # Custom authentication flow
   ]
-  generate_secret               = false
-  allowed_oauth_flows = ["code", "implicit"]
+  generate_secret                      = false
+  allowed_oauth_flows                  = ["code", "implicit"]
   allowed_oauth_flows_user_pool_client = true
   allowed_oauth_scopes = [
     "email",
@@ -95,7 +95,7 @@ resource "aws_cognito_user_pool_client" "swift_lift_club_user_pool_client" {
 
   callback_urls = [
     "https://${var.domain_name}/callback",
-    "http://localhost:3000/callback"       # For local testing
+    "http://localhost:3000/callback" # For local testing
   ]
 
   logout_urls = [
