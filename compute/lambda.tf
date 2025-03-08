@@ -65,8 +65,8 @@ resource "aws_lambda_function" "swift_lift_resend_email_lambda_function" {
   runtime       = "python3.12"
 
   layers = [
-    "arn:aws:lambda:${var.region}:770693421928:layer:Klayers-p312-requests:1",
-    "arn:aws:lambda:${var.region}:770693421928:layer:Klayers-p312-jinja2:1"
+    "arn:aws:lambda:${var.region}:770693421928:layer:Klayers-p312-requests:12",
+    "arn:aws:lambda:${var.region}:770693421928:layer:Klayers-p312-jinja2:6"
   ]
 
   environment {
