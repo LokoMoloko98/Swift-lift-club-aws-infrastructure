@@ -24,3 +24,7 @@ variable "hosted_zone_id" {
 variable "repository_url" {
   type        = string 
 }
+
+variable "driver_repository_url" {
+  type        = string 
+}

@@ -10,7 +10,7 @@ data "aws_ssm_parameter" "github_access_token" {
 }
 
 resource "aws_amplify_app" "swift_lift_app" {
-  name       = "${var.project_name}-app"
+  name       = "${var.appname}"
   repository   = var.repository_url
   access_token = data.aws_ssm_parameter.github_access_token.value
 
@@ -65,13 +65,13 @@ resource "aws_amplify_domain_association" "swift_lift_app_dns" {
   depends_on = [aws_amplify_app.swift_lift_app]
   sub_domain {
     branch_name = aws_amplify_branch.main.branch_name
-    prefix      = "swift-lift-club"
+    prefix      = "${var.prefix}"
   }
 }
 
 resource "aws_route53_record" "swift_lift" {
   zone_id = data.aws_ssm_parameter.route_53_hostzone_id.value
-  name    = "swift-lift-club.moloko-mokubedi.co.za"
+  name    = "${var.domain_name}"
   type    = "CNAME"
   ttl     = "300"
   records = ["${aws_amplify_domain_association.swift_lift_app_dns.domain_name}"]

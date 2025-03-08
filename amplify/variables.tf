@@ -9,6 +9,10 @@ variable "project_name" {
   type        = string
 }
 
+variable "appname" {
+  type = string
+}
+
 variable "lambda-role-arn" {
   type = string
 }
@@ -30,5 +34,9 @@ variable "amplify-service-role-arn" {
 }
 
 variable "cognito_user_pool_client_id" {
+  type = string
+}
+
+variable "prefix" {
   type = string
 }
