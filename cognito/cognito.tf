@@ -1,5 +1,5 @@
 resource "aws_cognito_user_pool" "swift_lift_club_user_pool" {
-  name = "${var.project_name}-driver-user-pool"
+  name = "${var.user_pool_name}"
   
   schema {
     name                     = "email"

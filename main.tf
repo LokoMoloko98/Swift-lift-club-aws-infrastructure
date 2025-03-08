@@ -6,6 +6,7 @@ module "database" {
 
 module "cognito" {
   source          = "./cognito"
+  user_pool_name  = "passenger-swift-lift-club-user-pool"
   project_name    = var.project_name
   region          = var.region
   lambda-role-arn = module.iam.lambda-dynamodb-role-arn
@@ -16,6 +17,7 @@ module "cognito" {
 
 module "driver-cognito" {
   source          = "./cognito"
+  user_pool_name  = "driver-swift-lift-club-user-pool"
   project_name    = var.project_name
   region          = var.region
   lambda-role-arn = module.iam.lambda-dynamodb-role-arn

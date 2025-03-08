@@ -24,3 +24,7 @@ variable "domain_name" {
 variable "amplify_app_id" {
   type        = string
 }
+
+variable "user_pool_name" {
+  type        = string
+}
