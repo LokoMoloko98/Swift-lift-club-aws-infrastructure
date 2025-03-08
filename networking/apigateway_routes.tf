@@ -42,7 +42,7 @@ resource "aws_apigatewayv2_route" "create-trip-record" {
 
 resource "aws_apigatewayv2_route" "driver-get-weekly-trips" {
   api_id             = aws_apigatewayv2_api.swift-lift-club-api-gateway.id
-  route_key          = "GET  /passenger/trips/weekly"
+  route_key          = "GET /passenger/trips/weekly"
   target             = "integrations/${aws_apigatewayv2_integration.swift-lift-club-trips-ops-apigateway-lambda-integration.id}"
   authorization_type = "JWT"
   authorizer_id      = aws_apigatewayv2_authorizer.swift_lift_club_authorizer.id
