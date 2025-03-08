@@ -27,9 +27,9 @@ output "get-user-profile-function-name" {
 
 # Resend Email Lambda Function
 output "resend-email-function-arn" {
-  value = aws_lambda_function.swift_lift_resend_email_lambda_function.arn
+  value = aws_lambda_function.resend_email.arn
 }
 
 output "resend-email-function-name" {
-  value = aws_lambda_function.swift_lift_resend_email_lambda_function.function_name
+  value = aws_lambda_function.resend_email.function_name
 }
