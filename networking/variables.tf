@@ -21,14 +21,33 @@ variable "get-user-profile-function-arn" {
   type = string
 }
 
-variable "domain_name" {
+variable "resend-email-function-arn" {
   type = string
 }
 
-variable "cognito_user_pool_client_id" {
+variable "passenger_portal_domain_name" {
   type = string
 }
 
-variable "cognito_user_pool_endpoint" {
+variable "driver_domain_name" {
+  type        = string
+
+}
+
+variable "passenger_portal_cognito_user_pool_client_id" {
+  type = string
+}
+
+variable "passenger_portal_cognito_user_pool_endpoint" {
+  type = string
+}
+
+# Driver cognito user pool client id
+variable "driver_cognito_user_pool_client_id" {
+  type = string
+}
+
+# Driver cognito user pool client endpoint
+variable "driver_cognito_user_pool_endpoint" {
   type = string
 }

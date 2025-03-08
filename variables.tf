@@ -13,10 +13,18 @@ variable "domain_name" {
   type = string
 }
 
+variable "driver_domain_name" {
+  type        = string
+}
+
 variable "hosted_zone_id" {
   type        = string
 }
 
 variable "repository_url" {
+  type        = string 
+}
+
+variable "driver_repository_url" {
   type        = string 
 }
