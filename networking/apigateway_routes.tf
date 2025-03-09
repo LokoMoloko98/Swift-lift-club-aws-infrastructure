@@ -23,7 +23,7 @@ resource "aws_apigatewayv2_route" "passenger-get-weekly-trips" {
   authorizer_id      = aws_apigatewayv2_authorizer.swift_lift_club_authorizer.id
 }
 
-resource "aws_apigatewayv2_route" "resend-email" {
+resource "aws_apigatewayv2_route" "passenger-resend-email" {
   api_id             = aws_apigatewayv2_api.swift-lift-club-api-gateway.id
   route_key          = "POST /passenger/email"
   target             = "integrations/${aws_apigatewayv2_integration.swift-lift-club-resend-email-apigateway-lambda-integration.id}"
@@ -54,4 +54,11 @@ resource "aws_apigatewayv2_route" "driver-resend-emails" {
   target             = "integrations/${aws_apigatewayv2_integration.swift-lift-club-resend-email-apigateway-lambda-integration.id}"
   authorization_type = "JWT"
   authorizer_id      = aws_apigatewayv2_authorizer.driver_authorizer.id
+}
+
+# Public API Gateway Routes
+resource "aws_apigatewayv2_route" "contact-form-resend-emails" {
+  api_id             = aws_apigatewayv2_api.swift-lift-club-api-gateway.id
+  route_key          = "POST /public/email"
+  target             = "integrations/${aws_apigatewayv2_integration.swift-lift-club-resend-email-apigateway-lambda-integration.id}"
 }
