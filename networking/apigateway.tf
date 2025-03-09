@@ -4,12 +4,12 @@ resource "aws_apigatewayv2_api" "swift-lift-club-api-gateway" {
   protocol_type = "HTTP"
 
   cors_configuration {
-    allow_credentials = true
-    allow_headers     = ["Authorization", "Content-Type", "X-Amz-Date", "X-Api-Key", "X-Amz-Security-Token"]
-    allow_methods     = ["GET", "POST", "PUT", "OPTIONS"]
-    allow_origins     = ["http://localhost:3000", "https://${var.passenger_portal_domain_name}, https://${var.driver_domain_name}"]
-    expose_headers    = ["Authorization"]
-    max_age           = 300
+      allow_credentials = true
+      allow_headers     = ["Authorization", "Content-Type", "X-Amz-Date", "X-Api-Key", "X-Amz-Security-Token"]
+      allow_methods     = ["GET", "POST", "PUT", "OPTIONS"]
+      allow_origins     = ["http://localhost:3000", "https://${var.passenger_portal_domain_name}", "https://${var.driver_domain_name}"]
+      expose_headers    = ["Authorization"]
+      max_age           = 300
   }
 }
 
