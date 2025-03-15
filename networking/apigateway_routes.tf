@@ -56,6 +56,14 @@ resource "aws_apigatewayv2_route" "driver-resend-emails" {
   authorizer_id      = aws_apigatewayv2_authorizer.driver_authorizer.id
 }
 
+resource "aws_apigatewayv2_route" "driver-get-passenger-profile" {
+  api_id             = aws_apigatewayv2_api.swift-lift-club-api-gateway.id
+  route_key          = "GET /driver/passengers/profile"
+  target             = "integrations/${aws_apigatewayv2_integration.swift-lift-club-user-profile-apigateway-lambda-integration.id}"
+  authorization_type = "JWT"
+  authorizer_id      = aws_apigatewayv2_authorizer.driver_authorizer.id
+}
+
 # Public API Gateway Routes
 resource "aws_apigatewayv2_route" "contact-form-resend-emails" {
   api_id             = aws_apigatewayv2_api.swift-lift-club-api-gateway.id
