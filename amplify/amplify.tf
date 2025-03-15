@@ -73,5 +73,5 @@ resource "aws_amplify_domain_association" "swift_lift_app_dns" {
 #   name    = var.domain_name
 #   type    = "CNAME"
 #   ttl     = "300"
-#   records = ["${aws_amplify_domain_association.swift_lift_app_dns.domain_name}"]
+#   records = [for sub in aws_amplify_domain_association.swift_lift_app_dns.sub_domain : sub.dns_record]
 # }
