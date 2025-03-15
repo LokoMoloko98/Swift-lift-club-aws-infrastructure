@@ -68,10 +68,10 @@ resource "aws_amplify_domain_association" "swift_lift_app_dns" {
   }
 }
 
-resource "aws_route53_record" "swift_lift" {
-  zone_id = data.aws_ssm_parameter.route_53_hostzone_id.value
-  name    = var.domain_name
-  type    = "CNAME"
-  ttl     = "300"
-  records = ["${aws_amplify_domain_association.swift_lift_app_dns.domain_name}"]
-}
+# resource "aws_route53_record" "swift_lift" {
+#   zone_id = data.aws_ssm_parameter.route_53_hostzone_id.value
+#   name    = var.domain_name
+#   type    = "CNAME"
+#   ttl     = "300"
+#   records = ["${aws_amplify_domain_association.swift_lift_app_dns.domain_name}"]
+# }
