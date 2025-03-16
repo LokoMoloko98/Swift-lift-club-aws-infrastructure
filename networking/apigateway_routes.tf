@@ -45,7 +45,7 @@ resource "aws_apigatewayv2_route" "driver-get-weekly-trips" {
   route_key          = "GET /driver/trips/weekly"
   target             = "integrations/${aws_apigatewayv2_integration.swift-lift-club-trips-ops-apigateway-lambda-integration.id}"
   authorization_type = "JWT"
-  authorizer_id      = aws_apigatewayv2_authorizer.swift_lift_club_authorizer.id
+  authorizer_id      = aws_apigatewayv2_authorizer.driver_authorizer.id
 }
 
 resource "aws_apigatewayv2_route" "driver-resend-emails" {
