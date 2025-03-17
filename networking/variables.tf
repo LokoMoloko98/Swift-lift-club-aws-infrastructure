@@ -25,6 +25,10 @@ variable "resend-email-function-arn" {
   type = string
 }
 
+variable "trips-table-analytics-function-arn" {
+  type = string
+}
+
 variable "passenger_portal_domain_name" {
   type = string
 }

@@ -33,3 +33,12 @@ output "resend-email-function-arn" {
 output "resend-email-function-name" {
   value = aws_lambda_function.resend_email.function_name
 }
+
+# Trips Table Analytics Lambda Function
+output "trips-table-analytics-function-arn" {
+  value = aws_lambda_function.trips_table_ops.arn
+}
+
+output "trips-table-analytics-function-name" {
+  value = aws_lambda_function.trips_table_ops.function_name
+}
