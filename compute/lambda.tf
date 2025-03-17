@@ -79,6 +79,27 @@ resource "aws_lambda_function" "resend_email" {
   }
 }
 
+resource "aws_lambda_function" "trips_analytics" {
+  s3_bucket     = "mea-munera-lambda"
+  s3_key        = "swift-lift-analysis/swift-lift-analysis-1.0.1.zip"
+  function_name = "swift-lift-analysis"
+  role          = var.lambda-role-arn
+  handler       = "swift-lift-analysis.lambda_handler"
+  timeout       = 90
+  runtime       = "python3.12"
+
+  layers = [
+    "arn:aws:lambda:${var.region}:770693421928:layer:Klayers-p312-requests:12",
+  ]
+
+  environment {
+    variables = {
+      Name           = "${var.project_name}-swift-lift-analysis"
+      Environment    = "production"
+      Costs          = "${var.project_name}"
+    }
+  }
+}
 
 data "aws_ssm_parameter" "resend_api_key" {
   name            = "RESEND_API_KEY"

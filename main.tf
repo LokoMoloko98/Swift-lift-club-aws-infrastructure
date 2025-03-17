@@ -43,6 +43,7 @@ module "networking" {
   trips-table-ops-function-arn                 = module.compute.trips-table-ops-function-arn
   get-user-profile-function-arn                = module.compute.get-user-profile-function-arn
   resend-email-function-arn                    = module.compute.resend-email-function-arn
+  trips-table-analytics-function-arn           = module.compute.trips-table-analytics-function-arn
   passenger_portal_domain_name                 = var.domain_name
   driver_domain_name                           = var.driver_domain_name
   passenger_portal_cognito_user_pool_client_id = module.cognito.cognito_user_pool_client_id

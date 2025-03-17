@@ -31,6 +31,15 @@ resource "aws_apigatewayv2_integration" "swift-lift-club-trips-ops-apigateway-la
   passthrough_behavior = "WHEN_NO_MATCH"
 }
 
+resource "aws_apigatewayv2_integration" "swift-lift-club-trips-analytics-apigateway-lambda-integration" {
+  api_id               = aws_apigatewayv2_api.swift-lift-club-api-gateway.id
+  integration_type     = "AWS_PROXY"
+  connection_type      = "INTERNET"
+  description          = "trips table analytics lambda function integration"
+  integration_uri      = var.trips-table-analytics-function-arn
+  passthrough_behavior = "WHEN_NO_MATCH"
+}
+
 resource "aws_apigatewayv2_integration" "swift-lift-club-user-profile-apigateway-lambda-integration" {
   api_id               = aws_apigatewayv2_api.swift-lift-club-api-gateway.id
   integration_type     = "AWS_PROXY"
